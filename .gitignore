@@ -32,8 +32,11 @@ htmlcov/
 .ipynb_checkpoints/
 
 
+
+
+
 # YOLO generated cache files
 *.cache
 
-# Training checkpoints and temporary outputs
-runs/*/weights/
+# Training checkpoints (except best.pt)
+runs/*/weights/last.pt
