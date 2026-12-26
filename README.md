@@ -109,6 +109,32 @@ where id = 'AUTH_USER_UUID';
 Log out and log in again after changing a role so the browser receives the updated profile.
 
 ## Architecture
+### System Architecture
+
+```mermaid
+flowchart TD
+    A[Citizen / Officer / Contractor] --> B[Web Frontend<br/>HTML, CSS, JavaScript]
+
+    B --> C[YOLO Detection API<br/>Python]
+    C --> D[YOLO11n Model<br/>best.pt]
+    D --> C
+    C --> B
+
+    B --> E[Supabase]
+    E --> F[Authentication]
+    E --> G[PostgreSQL Database]
+    E --> H[Private Storage]
+
+    G --> I[Database RPCs<br/>Analysis and Workflows]
+    I --> G
+
+    B --> J[Leaflet Maps]
+    J --> K[OpenStreetMap]
+
+    B --> L[Camera and GPS]
+```
+
+The frontend connects the users to the AI detection service and Supabase backend. The AI service detects potholes, while Supabase handles authentication, complaint records, workflow operations, and image storage. Camera, GPS, and map services support reporting and repair verification.
 
 ### Frontend
 
