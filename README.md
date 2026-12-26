@@ -229,6 +229,29 @@ The following metrics were recorded at the final logged epoch (epoch 5):
 
 The trained checkpoint is stored at `runs/pothole/weights/best.pt` and is used by the local detection API.
 
+## Security Considerations
+
+This repository is a hackathon prototype and requires additional security
+hardening before production deployment.
+
+The following limitations have been identified:
+
+- **Role assignment:** The current frontend contains a client-controlled
+  role-selection and profile-update flow. Privileged roles such as
+  `officer` and `contractor` must only be assigned through a trusted
+  administrator-controlled process.
+- **Database permissions:** The current profile update policy does not
+  restrict changes to the `role` column. Database-level protection is
+  required to prevent users from modifying their own privileges.
+- **Detection API:** The current API uses wildcard CORS and does not
+  implement request authentication or rate limiting.
+- **Production deployment:** Review all Row Level Security policies,
+  database functions, storage policies, and API access controls before
+  exposing the application publicly.
+
+These issues require backend and database changes. Updating this README
+does not resolve the underlying security vulnerabilities.
+
 ### Database RPCs
 
 The database functions are the authoritative lifecycle boundary. Important functions include:
