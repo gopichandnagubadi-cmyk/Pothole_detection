@@ -157,6 +157,52 @@ Example positive response shape:
 
 For an unrelated image, the API returns `is_pothole: false` and a message asking the user to upload another image. The frontend blocks submission when the API is unavailable or the image is not accepted.
 
+## Model Training and Validation Results
+
+The pothole detection model was trained by our team using **YOLO11n** and a custom pothole dataset.
+
+The training run was conducted during a time-constrained hackathon, so the team completed a short training run of 5 epochs.
+
+### Training Configuration
+
+| Parameter | Value |
+|---|---|
+| Model | YOLO11n |
+| Dataset | Custom pothole dataset |
+| Epochs | 5 |
+| Image size | 320 × 320 |
+| Batch size | 16 |
+| Device | CPU |
+| Validation split | Validation dataset |
+| Random seed | 42 |
+
+### Validation Results
+
+The following metrics were recorded at the final logged epoch (epoch 5):
+
+| Metric | Value |
+|---|---:|
+| Precision | 76.17% |
+| Recall | 53.72% |
+| mAP@50 | 66.55% |
+| mAP@50-95 | 38.05% |
+
+### Understanding the Results
+
+- **Precision:** Measures how many predicted potholes were actually potholes.
+- **Recall:** Measures how many actual potholes were successfully detected.
+- **mAP@50:** Measures detection performance at an Intersection over Union (IoU) threshold of 0.50.
+- **mAP@50-95:** Measures detection performance across multiple IoU thresholds, providing a stricter evaluation.
+
+### Training Limitations
+
+- Training was limited to 5 epochs because of the hackathon time constraints.
+- The reported metrics are validation metrics, not independent test results.
+- The repository does not currently contain an independent test dataset.
+- Longer training and evaluation on an independent test dataset would be useful future improvements.
+
+The trained checkpoint is stored at `runs/pothole/weights/best.pt` and is used by the local detection API.
+
 ### Database RPCs
 
 The database functions are the authoritative lifecycle boundary. Important functions include:
